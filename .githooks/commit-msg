@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Quita del mensaje de commit cualquier línea de coautoría o firma de herramientas de IA
+# (por ejemplo "Co-Authored-By: Claude ..." o "Generated with Claude Code").
+archivo="$1"
+sed -i -E \
+  -e '/^[[:space:]]*Co-authored-by:.*([Cc]laude|[Aa]nthropic|noreply@anthropic\.com)/Id' \
+  -e '/Generated with \[?Claude Code/Id' \
+  "$archivo"
+# Elimina líneas vacías sobrantes al final del mensaje.
+sed -i -e :a -e '/^\n*$/{$d;N;ba' -e '}' "$archivo"
