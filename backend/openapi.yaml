@@ -1,0 +1,1147 @@
+openapi: 3.0.3
+info:
+  title: API de ReCicloBazaar
+  version: 1.0.0
+  description: 'API REST del marketplace de materiales reciclables de Bogotá: usuarios,
+    publicaciones, búsqueda por cercanía y solicitudes.'
+paths:
+  /api/auth/ingreso/:
+    post:
+      operationId: auth_ingreso_create
+      summary: Iniciar sesión y obtener el token
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Ingreso'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Ingreso'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Ingreso'
+        required: true
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ingreso'
+          description: ''
+  /api/auth/registro/:
+    post:
+      operationId: auth_registro_create
+      summary: Crear una cuenta e iniciar sesión
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Registro'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Registro'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Registro'
+        required: true
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Registro'
+          description: ''
+  /api/auth/yo/:
+    get:
+      operationId: auth_yo_retrieve
+      summary: Datos del usuario autenticado
+      tags:
+      - auth
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Usuario'
+          description: ''
+  /api/localidades/:
+    get:
+      operationId: localidades_list
+      tags:
+      - localidades
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Localidad'
+          description: ''
+  /api/localidades/{id}/:
+    get:
+      operationId: localidades_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este localidad.
+        required: true
+      tags:
+      - localidades
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Localidad'
+          description: ''
+  /api/publicaciones/:
+    get:
+      operationId: publicaciones_list
+      description: CRUD de publicaciones con búsqueda, filtros y orden por cercanía.
+      parameters:
+      - in: query
+        name: desde
+        schema:
+          type: integer
+        description: Id de la localidad del usuario para calcular la distancia
+      - in: query
+        name: localidad
+        schema:
+          type: integer
+        description: Id de la localidad de recogida
+      - in: query
+        name: material
+        schema:
+          type: string
+        description: carton, pet, tapas, vidrio, aluminio o papel
+      - in: query
+        name: mias
+        schema:
+          type: boolean
+        description: true para ver solo mis publicaciones
+      - in: query
+        name: orden
+        schema:
+          type: string
+        description: '''cercania'' para ordenar por distancia'
+      - in: query
+        name: precio_max
+        schema:
+          type: integer
+        description: Precio máximo por kg en COP
+      - in: query
+        name: q
+        schema:
+          type: string
+        description: Texto en título, material o descripción
+      tags:
+      - publicaciones
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Publicacion'
+          description: ''
+    post:
+      operationId: publicaciones_create
+      description: CRUD de publicaciones con búsqueda, filtros y orden por cercanía.
+      parameters:
+      - in: query
+        name: desde
+        schema:
+          type: integer
+        description: Id de la localidad del usuario para calcular la distancia
+      - in: query
+        name: localidad
+        schema:
+          type: integer
+        description: Id de la localidad de recogida
+      - in: query
+        name: material
+        schema:
+          type: string
+        description: carton, pet, tapas, vidrio, aluminio o papel
+      - in: query
+        name: mias
+        schema:
+          type: boolean
+        description: true para ver solo mis publicaciones
+      - in: query
+        name: orden
+        schema:
+          type: string
+        description: '''cercania'' para ordenar por distancia'
+      - in: query
+        name: precio_max
+        schema:
+          type: integer
+        description: Precio máximo por kg en COP
+      - in: query
+        name: q
+        schema:
+          type: string
+        description: Texto en título, material o descripción
+      tags:
+      - publicaciones
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Publicacion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Publicacion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Publicacion'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Publicacion'
+          description: ''
+  /api/publicaciones/{id}/:
+    get:
+      operationId: publicaciones_retrieve
+      description: CRUD de publicaciones con búsqueda, filtros y orden por cercanía.
+      parameters:
+      - in: query
+        name: desde
+        schema:
+          type: integer
+        description: Id de la localidad del usuario para calcular la distancia
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este publicacion.
+        required: true
+      - in: query
+        name: localidad
+        schema:
+          type: integer
+        description: Id de la localidad de recogida
+      - in: query
+        name: material
+        schema:
+          type: string
+        description: carton, pet, tapas, vidrio, aluminio o papel
+      - in: query
+        name: mias
+        schema:
+          type: boolean
+        description: true para ver solo mis publicaciones
+      - in: query
+        name: orden
+        schema:
+          type: string
+        description: '''cercania'' para ordenar por distancia'
+      - in: query
+        name: precio_max
+        schema:
+          type: integer
+        description: Precio máximo por kg en COP
+      - in: query
+        name: q
+        schema:
+          type: string
+        description: Texto en título, material o descripción
+      tags:
+      - publicaciones
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Publicacion'
+          description: ''
+    put:
+      operationId: publicaciones_update
+      description: CRUD de publicaciones con búsqueda, filtros y orden por cercanía.
+      parameters:
+      - in: query
+        name: desde
+        schema:
+          type: integer
+        description: Id de la localidad del usuario para calcular la distancia
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este publicacion.
+        required: true
+      - in: query
+        name: localidad
+        schema:
+          type: integer
+        description: Id de la localidad de recogida
+      - in: query
+        name: material
+        schema:
+          type: string
+        description: carton, pet, tapas, vidrio, aluminio o papel
+      - in: query
+        name: mias
+        schema:
+          type: boolean
+        description: true para ver solo mis publicaciones
+      - in: query
+        name: orden
+        schema:
+          type: string
+        description: '''cercania'' para ordenar por distancia'
+      - in: query
+        name: precio_max
+        schema:
+          type: integer
+        description: Precio máximo por kg en COP
+      - in: query
+        name: q
+        schema:
+          type: string
+        description: Texto en título, material o descripción
+      tags:
+      - publicaciones
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Publicacion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Publicacion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Publicacion'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Publicacion'
+          description: ''
+    patch:
+      operationId: publicaciones_partial_update
+      description: CRUD de publicaciones con búsqueda, filtros y orden por cercanía.
+      parameters:
+      - in: query
+        name: desde
+        schema:
+          type: integer
+        description: Id de la localidad del usuario para calcular la distancia
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este publicacion.
+        required: true
+      - in: query
+        name: localidad
+        schema:
+          type: integer
+        description: Id de la localidad de recogida
+      - in: query
+        name: material
+        schema:
+          type: string
+        description: carton, pet, tapas, vidrio, aluminio o papel
+      - in: query
+        name: mias
+        schema:
+          type: boolean
+        description: true para ver solo mis publicaciones
+      - in: query
+        name: orden
+        schema:
+          type: string
+        description: '''cercania'' para ordenar por distancia'
+      - in: query
+        name: precio_max
+        schema:
+          type: integer
+        description: Precio máximo por kg en COP
+      - in: query
+        name: q
+        schema:
+          type: string
+        description: Texto en título, material o descripción
+      tags:
+      - publicaciones
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPublicacion'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPublicacion'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPublicacion'
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Publicacion'
+          description: ''
+    delete:
+      operationId: publicaciones_destroy
+      description: CRUD de publicaciones con búsqueda, filtros y orden por cercanía.
+      parameters:
+      - in: query
+        name: desde
+        schema:
+          type: integer
+        description: Id de la localidad del usuario para calcular la distancia
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este publicacion.
+        required: true
+      - in: query
+        name: localidad
+        schema:
+          type: integer
+        description: Id de la localidad de recogida
+      - in: query
+        name: material
+        schema:
+          type: string
+        description: carton, pet, tapas, vidrio, aluminio o papel
+      - in: query
+        name: mias
+        schema:
+          type: boolean
+        description: true para ver solo mis publicaciones
+      - in: query
+        name: orden
+        schema:
+          type: string
+        description: '''cercania'' para ordenar por distancia'
+      - in: query
+        name: precio_max
+        schema:
+          type: integer
+        description: Precio máximo por kg en COP
+      - in: query
+        name: q
+        schema:
+          type: string
+        description: Texto en título, material o descripción
+      tags:
+      - publicaciones
+      security:
+      - tokenAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/publicaciones/{id}/pausar/:
+    post:
+      operationId: publicaciones_pausar_create
+      description: CRUD de publicaciones con búsqueda, filtros y orden por cercanía.
+      summary: Pausar o reactivar una publicación propia
+      parameters:
+      - in: query
+        name: desde
+        schema:
+          type: integer
+        description: Id de la localidad del usuario para calcular la distancia
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este publicacion.
+        required: true
+      - in: query
+        name: localidad
+        schema:
+          type: integer
+        description: Id de la localidad de recogida
+      - in: query
+        name: material
+        schema:
+          type: string
+        description: carton, pet, tapas, vidrio, aluminio o papel
+      - in: query
+        name: mias
+        schema:
+          type: boolean
+        description: true para ver solo mis publicaciones
+      - in: query
+        name: orden
+        schema:
+          type: string
+        description: '''cercania'' para ordenar por distancia'
+      - in: query
+        name: precio_max
+        schema:
+          type: integer
+        description: Precio máximo por kg en COP
+      - in: query
+        name: q
+        schema:
+          type: string
+        description: Texto en título, material o descripción
+      tags:
+      - publicaciones
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Publicacion'
+          description: ''
+  /api/schema/:
+    get:
+      operationId: schema_retrieve
+      description: |-
+        OpenApi3 schema for this API. Format can be selected via content negotiation.
+
+        - YAML: application/vnd.oai.openapi
+        - JSON: application/vnd.oai.openapi+json
+      parameters:
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - json
+          - yaml
+      - in: query
+        name: lang
+        schema:
+          type: string
+          enum:
+          - af
+          - ar
+          - ar-dz
+          - ast
+          - az
+          - be
+          - bg
+          - bn
+          - br
+          - bs
+          - ca
+          - ckb
+          - cs
+          - cy
+          - da
+          - de
+          - dsb
+          - el
+          - en
+          - en-au
+          - en-gb
+          - eo
+          - es
+          - es-ar
+          - es-co
+          - es-mx
+          - es-ni
+          - es-ve
+          - et
+          - eu
+          - fa
+          - fi
+          - fr
+          - fy
+          - ga
+          - gd
+          - gl
+          - he
+          - hi
+          - hr
+          - hsb
+          - ht
+          - hu
+          - hy
+          - ia
+          - id
+          - ig
+          - io
+          - is
+          - it
+          - ja
+          - ka
+          - kab
+          - kk
+          - km
+          - kn
+          - ko
+          - ky
+          - lb
+          - lt
+          - lv
+          - mk
+          - ml
+          - mn
+          - mr
+          - ms
+          - my
+          - nb
+          - ne
+          - nl
+          - nn
+          - os
+          - pa
+          - pl
+          - pt
+          - pt-br
+          - ro
+          - ru
+          - sk
+          - sl
+          - sq
+          - sr
+          - sr-latn
+          - sv
+          - sw
+          - ta
+          - te
+          - tg
+          - th
+          - tk
+          - tr
+          - tt
+          - udm
+          - ug
+          - uk
+          - ur
+          - uz
+          - vi
+          - zh-hans
+          - zh-hant
+      tags:
+      - schema
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/vnd.oai.openapi:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/yaml:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/vnd.oai.openapi+json:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/solicitudes/:
+    get:
+      operationId: solicitudes_list
+      description: Solicitudes de material entre comprador y vendedor.
+      parameters:
+      - in: query
+        name: rol
+        schema:
+          type: string
+        description: '''enviadas'' (como comprador) o ''recibidas'' (como vendedor)'
+      tags:
+      - solicitudes
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Solicitud'
+          description: ''
+    post:
+      operationId: solicitudes_create
+      description: Solicitudes de material entre comprador y vendedor.
+      parameters:
+      - in: query
+        name: rol
+        schema:
+          type: string
+        description: '''enviadas'' (como comprador) o ''recibidas'' (como vendedor)'
+      tags:
+      - solicitudes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Solicitud'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Solicitud'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Solicitud'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solicitud'
+          description: ''
+  /api/solicitudes/{id}/:
+    get:
+      operationId: solicitudes_retrieve
+      description: Solicitudes de material entre comprador y vendedor.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este solicitud.
+        required: true
+      - in: query
+        name: rol
+        schema:
+          type: string
+        description: '''enviadas'' (como comprador) o ''recibidas'' (como vendedor)'
+      tags:
+      - solicitudes
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solicitud'
+          description: ''
+  /api/solicitudes/{id}/aceptar/:
+    post:
+      operationId: solicitudes_aceptar_create
+      description: Solicitudes de material entre comprador y vendedor.
+      summary: El vendedor acepta la solicitud
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este solicitud.
+        required: true
+      - in: query
+        name: rol
+        schema:
+          type: string
+        description: '''enviadas'' (como comprador) o ''recibidas'' (como vendedor)'
+      tags:
+      - solicitudes
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solicitud'
+          description: ''
+  /api/solicitudes/{id}/confirmar_entrega/:
+    post:
+      operationId: solicitudes_confirmar_entrega_create
+      description: Solicitudes de material entre comprador y vendedor.
+      summary: El comprador confirma que recibió el material
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este solicitud.
+        required: true
+      - in: query
+        name: rol
+        schema:
+          type: string
+        description: '''enviadas'' (como comprador) o ''recibidas'' (como vendedor)'
+      tags:
+      - solicitudes
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solicitud'
+          description: ''
+  /api/solicitudes/{id}/rechazar/:
+    post:
+      operationId: solicitudes_rechazar_create
+      description: Solicitudes de material entre comprador y vendedor.
+      summary: El vendedor rechaza la solicitud
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: Un valor de entero único que identifique este solicitud.
+        required: true
+      - in: query
+        name: rol
+        schema:
+          type: string
+        description: '''enviadas'' (como comprador) o ''recibidas'' (como vendedor)'
+      tags:
+      - solicitudes
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Solicitud'
+          description: ''
+components:
+  schemas:
+    Ingreso:
+      type: object
+      properties:
+        correo:
+          type: string
+          format: email
+        contrasena:
+          type: string
+          writeOnly: true
+      required:
+      - contrasena
+      - correo
+    Localidad:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nombre:
+          type: string
+          maxLength: 60
+        latitud:
+          type: number
+          format: double
+        longitud:
+          type: number
+          format: double
+      required:
+      - id
+      - latitud
+      - longitud
+      - nombre
+    MaterialEnum:
+      enum:
+      - carton
+      - pet
+      - tapas
+      - vidrio
+      - aluminio
+      - papel
+      type: string
+      description: |-
+        * `carton` - Cartón
+        * `pet` - Plástico PET
+        * `tapas` - Tapas plásticas
+        * `vidrio` - Vidrio
+        * `aluminio` - Aluminio
+        * `papel` - Papel
+    PatchedPublicacion:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        titulo:
+          type: string
+          maxLength: 120
+        material:
+          $ref: '#/components/schemas/MaterialEnum'
+        material_nombre:
+          type: string
+          readOnly: true
+        estado:
+          $ref: '#/components/schemas/PublicacionEstadoEnum'
+        estado_nombre:
+          type: string
+          readOnly: true
+        cantidad_kg:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,7}(?:\.\d{0,1})?$
+        precio_kg:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          title: Precio por kg en COP (0 = donación)
+        localidad:
+          type: integer
+        localidad_nombre:
+          type: string
+          readOnly: true
+        descripcion:
+          type: string
+        activa:
+          type: boolean
+          readOnly: true
+        creada:
+          type: string
+          format: date-time
+          readOnly: true
+        vendedor:
+          type: string
+          readOnly: true
+        vendedor_id:
+          type: integer
+          readOnly: true
+        distancia_km:
+          type: number
+          format: double
+          readOnly: true
+    Publicacion:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        titulo:
+          type: string
+          maxLength: 120
+        material:
+          $ref: '#/components/schemas/MaterialEnum'
+        material_nombre:
+          type: string
+          readOnly: true
+        estado:
+          $ref: '#/components/schemas/PublicacionEstadoEnum'
+        estado_nombre:
+          type: string
+          readOnly: true
+        cantidad_kg:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,7}(?:\.\d{0,1})?$
+        precio_kg:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          title: Precio por kg en COP (0 = donación)
+        localidad:
+          type: integer
+        localidad_nombre:
+          type: string
+          readOnly: true
+        descripcion:
+          type: string
+        activa:
+          type: boolean
+          readOnly: true
+        creada:
+          type: string
+          format: date-time
+          readOnly: true
+        vendedor:
+          type: string
+          readOnly: true
+        vendedor_id:
+          type: integer
+          readOnly: true
+        distancia_km:
+          type: number
+          format: double
+          readOnly: true
+      required:
+      - activa
+      - cantidad_kg
+      - creada
+      - distancia_km
+      - estado_nombre
+      - id
+      - localidad
+      - localidad_nombre
+      - material
+      - material_nombre
+      - titulo
+      - vendedor
+      - vendedor_id
+    PublicacionEstadoEnum:
+      enum:
+      - limpio
+      - mixto
+      type: string
+      description: |-
+        * `limpio` - Limpio y separado
+        * `mixto` - Mezclado o por limpiar
+    Registro:
+      type: object
+      properties:
+        nombre:
+          type: string
+          maxLength: 120
+        correo:
+          type: string
+          format: email
+        contrasena:
+          type: string
+          writeOnly: true
+          minLength: 8
+        tipo:
+          $ref: '#/components/schemas/TipoEnum'
+        localidad:
+          type: integer
+        acepta_datos:
+          type: boolean
+      required:
+      - acepta_datos
+      - contrasena
+      - correo
+      - localidad
+      - nombre
+      - tipo
+    Solicitud:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        publicacion:
+          type: integer
+        publicacion_titulo:
+          type: string
+          readOnly: true
+        comprador_nombre:
+          type: string
+          readOnly: true
+        vendedor_nombre:
+          type: string
+          readOnly: true
+        cantidad_kg:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,7}(?:\.\d{0,1})?$
+        mensaje:
+          type: string
+        estado:
+          allOf:
+          - $ref: '#/components/schemas/SolicitudEstadoEnum'
+          readOnly: true
+        total_estimado:
+          type: integer
+          readOnly: true
+        creada:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - cantidad_kg
+      - comprador_nombre
+      - creada
+      - estado
+      - id
+      - publicacion
+      - publicacion_titulo
+      - total_estimado
+      - vendedor_nombre
+    SolicitudEstadoEnum:
+      enum:
+      - pendiente
+      - aceptada
+      - rechazada
+      - entregada
+      type: string
+      description: |-
+        * `pendiente` - Pendiente
+        * `aceptada` - Aceptada
+        * `rechazada` - Rechazada
+        * `entregada` - Entregada
+    TipoEnum:
+      enum:
+      - hogar
+      - tienda
+      - comercio
+      - reciclador
+      type: string
+      description: |-
+        * `hogar` - Hogar
+        * `tienda` - Tienda
+        * `comercio` - Comercio
+        * `reciclador` - Reciclador de oficio
+    Usuario:
+      type: object
+      description: Datos públicos del usuario que el front-end guarda en su contexto.
+      properties:
+        id:
+          type: integer
+        correo:
+          type: string
+          format: email
+        nombre:
+          type: string
+        tipo:
+          type: string
+        localidad:
+          $ref: '#/components/schemas/Localidad'
+      required:
+      - correo
+      - id
+      - localidad
+      - nombre
+      - tipo
+  securitySchemes:
+    tokenAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Token-based authentication with required prefix "Token"
