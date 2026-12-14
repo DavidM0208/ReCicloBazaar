@@ -21,7 +21,11 @@ Equipo: Angie Vanessa Mendieta Reyes y Sergio David Cifuentes Ramos.
 backend/    API REST en Django (app "mercado": modelos, serializadores, vistas, pruebas)
 frontend/   Aplicación React (páginas, componentes, contextos y cliente Axios)
 docs/       Documento de la Actividad 4 (Word, normas APA 7)
+proyecto-software/  Prototipo en Python orientado a objetos y manual técnico (Proyecto de Software)
 ```
+
+La carpeta `proyecto-software/` tiene su propio [README](proyecto-software/README.md): se ejecuta con
+`python -m reciclobazaar` y no necesita librerías externas.
 
 ## Ejecutar en local
 
