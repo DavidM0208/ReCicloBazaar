@@ -10,3 +10,7 @@ frontend/dist/
 .env
 # Sistema
 .DS_Store
+
+# Proyecto de Software (Python)
+proyecto-software/*.db
+proyecto-software/media/
